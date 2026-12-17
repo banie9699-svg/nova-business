@@ -589,3 +589,409 @@ footer .logo img.brand-logo {
   object-fit: contain !important;
   flex: 0 0 48px !important;
 }
+
+
+
+
+
+
+/* NOVA BUSINESS - SEPARATE DESKTOP AND MOBILE NAVIGATION */
+
+/* Desktop: preserve original horizontal navigation */
+.header nav#desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.header nav#nav {
+  display: none;
+}
+
+/* Mobile: show hamburger and sliding dashboard menu */
+@media (max-width: 800px) {
+  .header {
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .header nav#desktopNav {
+    display: none !important;
+  }
+
+  .header .menu-btn {
+    display: block !important;
+    border: 0;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 8px 12px;
+    position: relative;
+    z-index: 1002;
+  }
+
+  .header nav#nav {
+    display: flex !important;
+    position: fixed;
+    top: 78px;
+    right: 0;
+    left: auto;
+    width: 50vw;
+    max-width: 50vw;
+    height: calc(100svh - 78px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #edf0f6;
+    border-right: 0;
+    border-radius: 0 0 0 14px;
+    box-shadow: 0 12px 30px #17264a20;
+    box-sizing: border-box;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: transform .35s ease, opacity .35s ease, visibility .35s;
+    z-index: 1001;
+  }
+
+  .header nav#nav.open {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .header nav#nav a {
+    display: block;
+    padding: 12px 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid #edf0f6;
+  }
+
+  .header nav#nav .nav-cta {
+    margin-top: 10px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header nav#nav {
+    transition: none;
+  }
+}
+
+
+/* NOVA MOBILE MENU - SCROLL LOCK + ANIMATED BRANDING */
+@media (max-width: 800px) {
+  body.menu-open {
+    overflow: hidden !important;
+    touch-action: none;
+  }
+
+  .header nav#nav {
+    background:
+      radial-gradient(circle at 100% 100%, #dce8ff 0, transparent 38%),
+      linear-gradient(155deg, #ffffff 55%, #f4f7ff 100%);
+    isolation: isolate;
+  }
+
+  .header nav#nav::before {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    right: -65px;
+    bottom: 85px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8bb5ff, #315de8);
+    opacity: .14;
+    filter: blur(2px);
+    animation: novaGlow 4s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .header nav#nav::after {
+    content: "✦  NOVA BUSINESS\A DIGITAL GROWTH PARTNER";
+    white-space: pre-line;
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 18px;
+    min-height: 76px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 6px;
+    border: 1px solid #dce7ff;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #edf3ff, #ffffff, #e4edff);
+    color: #315de8;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 24px #315de81a;
+    animation: novaCardIn .65s ease both;
+    pointer-events: none;
+  }
+
+  .header nav#nav a {
+    position: relative;
+    z-index: 1;
+    transition: color .2s ease, padding-left .25s ease,
+                background .25s ease;
+  }
+
+  .header nav#nav a:active {
+    color: #315de8;
+    background: #edf3ff;
+    padding-left: 14px;
+  }
+
+  .telegram-float {
+    z-index: 900 !important;
+  }
+}
+
+@keyframes novaGlow {
+  from { transform: scale(.85); opacity: .10; }
+  to { transform: scale(1.15); opacity: .24; }
+}
+
+@keyframes novaCardIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE MENU FINAL FIX */
+@media (max-width: 800px) {
+  body.menu-open {
+    position: fixed !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    left: 0;
+    right: 0;
+    touch-action: none;
+  }
+
+  .header nav#nav::after {
+    content: "✦  NOVA BUSINESS  •  DIGITAL GROWTH";
+    white-space: normal;
+    min-height: 48px;
+    bottom: 12px;
+    font-size: 10px;
+    letter-spacing: .7px;
+    border-radius: 12px;
+  }
+
+  .header nav#nav {
+    padding-bottom: 76px;
+  }
+
+  .header nav#nav a {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+}
+
+/* NOVA MOBILE NAVIGATION ICONS */
+@media (max-width: 800px) {
+  .header nav#nav a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 48px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    border-bottom: 1px solid #eaf0fb;
+    text-decoration: none;
+  }
+
+  .header nav#nav .nav-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    color: #3268df;
+    border: 1px solid #dce8ff;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #edf4ff, #ffffff);
+    box-shadow: 0 3px 9px #3268df12;
+    transition: transform .25s ease, background .25s ease;
+  }
+
+  .header nav#nav .nav-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .header nav#nav .nav-label {
+    min-width: 0;
+    font-weight: 650;
+  }
+
+  .header nav#nav a:active .nav-icon {
+    transform: scale(.9) rotate(-5deg);
+    background: #dce9ff;
+  }
+}
+
+
+
+/* FINAL SUBSCRIPTION + BRANDING LAYOUT FIX */
+@media (max-width: 800px) {
+  .header nav#nav {
+    padding-bottom: 12px !important;
+  }
+
+  .header nav#nav a:last-child {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  .header nav#nav::after {
+    position: static !important;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 58px;
+    margin: 16px 0 4px;
+    box-sizing: border-box;
+    content: "✦  NOVA BUSINESS\A DIGITAL GROWTH PARTNER";
+    white-space: pre-line;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 6px;
+    border: 1px solid #dce7ff;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #edf3ff, #ffffff, #e4edff);
+    color: #315de8;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.7;
+    letter-spacing: .7px;
+    pointer-events: none;
+  }
+}
+
+/* NOVA DESKTOP DASHBOARD DROPDOWN */
+@media (min-width: 801px) {
+  .header {
+    overflow: visible;
+  }
+
+  .header nav#desktopNav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .desktop-dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #dce5f5;
+    background: #f7f9ff;
+    color: #263b67;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+  }
+
+  .desktop-dashboard-btn:hover,
+  .desktop-dashboard-btn[aria-expanded="true"] {
+    color: #315de8;
+    background: #edf3ff;
+    border-color: #b9ccff;
+  }
+
+  .desktop-dashboard-btn span {
+    transition: transform .25s ease;
+  }
+
+  .desktop-dashboard-btn[aria-expanded="true"] span {
+    transform: rotate(180deg);
+  }
+
+  .header nav#nav.desktop-dropdown {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    position: absolute;
+    top: 70px;
+    right: 8%;
+    width: min(570px, 75vw);
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e5ebf5;
+    border-radius: 16px;
+    box-shadow: 0 18px 45px #17264a20;
+    z-index: 1100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity .22s ease, transform .22s ease, visibility .22s;
+  }
+
+  .header nav#nav.desktop-dropdown.desktop-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .header nav#nav.desktop-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 48px;
+    padding: 10px;
+    border-radius: 10px;
+    color: #40516f;
+    font-size: 13px;
+    font-weight: 650;
+    transition: background .2s ease, color .2s ease;
+  }
+
+  .header nav#nav.desktop-dropdown a:hover {
+    background: #edf3ff;
+    color: #315de8;
+  }
+
+  .header nav#nav.desktop-dropdown .nav-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 9px;
+    background: #f0f4ff;
+    color: #315de8;
+  }
+
+  .header nav#nav.desktop-dropdown .nav-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .header nav#nav.desktop-dropdown::after {
+    display: none;
+  }
+}
