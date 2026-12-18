@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Website Development Services | Nova Business</title>
+  <meta name="description" content="Nova Business creates responsive, modern and professional websites for businesses. Explore custom website development solutions and start your project.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://nova-business-ai.pages.dev/website-development/">
+  <link rel="icon" type="image/png" href="../assets/images/nova-business-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nova Business">
+  <meta property="og:title" content="Professional Website Development | Nova Business">
+  <meta property="og:description" content="Modern, responsive websites designed to help businesses build their online presence.">
+  <meta property="og:url" content="https://nova-business-ai.pages.dev/website-development/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Website Development",
+    "serviceType": "Website Design and Development",
+    "description": "Responsive business website development, custom website design and landing page development.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Nova Business",
+      "url": "https://nova-business-ai.pages.dev/"
+    },
+    "url": "https://nova-business-ai.pages.dev/website-development/"
+  }
+  </script>
+
+  <style>
+    :root {
+      --blue:#315cf5;
+      --dark:#10182c;
+      --muted:#596579;
+      --light:#f5f7fc;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:'DM Sans',sans-serif;
+      color:var(--dark);
+      line-height:1.6;
+      background:white;
+    }
+    a { text-decoration:none; color:inherit; }
+    .header {
+      min-height:78px;
+      padding:12px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      border-bottom:1px solid #edf0f6;
+      position:sticky;
+      top:0;
+      background:#fff;
+      z-index:10;
+    }
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-size:20px;
+      font-weight:800;
+    }
+    .logo img { width:48px; height:48px; object-fit:contain; }
+    .nav { display:flex; align-items:center; gap:28px; }
+    .nav a { font-size:14px; font-weight:600; color:#526078; }
+    .nav a:hover { color:var(--blue); }
+    .nav .nav-cta {
+      background:var(--dark);
+      color:white;
+      padding:11px 18px;
+      border-radius:8px;
+    }
+    .hero {
+      padding:100px 8%;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:55px;
+      align-items:center;
+      min-height:570px;
+    }
+    .eyebrow,.section-label {
+      color:var(--blue);
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:2px;
+    }
+    h1 {
+      font-size:clamp(42px,6vw,66px);
+      line-height:1.1;
+      letter-spacing:-2.8px;
+      margin:22px 0;
+    }
+    h1 span,.highlight { color:var(--blue); }
+    .hero p { color:var(--muted); max-width:520px; font-size:16px; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:30px; }
+    .btn {
+      display:inline-block;
+      padding:14px 22px;
+      border-radius:8px;
+      font-size:14px;
+      font-weight:700;
+    }
+    .primary { background:var(--blue); color:white; }
+    .secondary { background:#f0f3fb; color:var(--dark); }
+    .visual {
+      min-height:340px;
+      padding:30px;
+      border-radius:22px;
+      background:linear-gradient(145deg,#17264a,#315cf5);
+      color:white;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      box-shadow:0 25px 65px #315cf52b;
+    }
+    .visual-top { font-size:12px; letter-spacing:2px; }
+    .browser {
+      background:white;
+      color:var(--dark);
+      border-radius:12px;
+      padding:15px;
+      box-shadow:0 12px 30px #10182c25;
+    }
+    .browser-bar { display:flex; gap:5px; margin-bottom:15px; }
+    .browser-bar i { width:8px; height:8px; background:#dce2ef; border-radius:50%; }
+    .browser-line { height:9px; border-radius:8px; background:#edf1fa; margin:9px 0; }
+    .browser-line.blue { background:#315cf5; width:55%; }
+    .browser-line.short { width:70%; }
+    .visual-bottom { font-size:22px; font-weight:800; }
+    .section { padding:85px 8%; }
+    .light { background:var(--light); }
+    .heading { max-width:650px; margin-bottom:35px; }
+    h2 { font-size:clamp(30px,4vw,43px); line-height:1.2; letter-spacing:-1.5px; margin:12px 0; }
+    .heading p,.intro { color:var(--muted); }
+    .grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .card {
+      padding:27px;
+      background:white;
+      border:1px solid #e9edf5;
+      border-radius:14px;
+    }
+    .card-icon {
+      width:48px;
+      height:48px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:#edf1ff;
+      color:var(--blue);
+      font-size:23px;
+      margin-bottom:20px;
+    }
+    .card h3 { font-size:19px; margin-bottom:10px; }
+    .card p { color:var(--muted); font-size:14px; }
+    .two-col {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:start;
+    }
+    .check-list { list-style:none; margin-top:20px; }
+    .check-list li { padding:10px 0; border-bottom:1px solid #edf0f6; }
+    .check-list li::before { content:"✓"; color:var(--blue); font-weight:800; margin-right:12px; }
+    .step { padding:22px; background:white; border:1px solid #e9edf5; border-radius:12px; }
+    .step strong { color:var(--blue); font-size:12px; letter-spacing:1px; }
+    .step h3 { margin:8px 0; }
+    .step p { color:var(--muted); font-size:14px; }
+    .faq { max-width:800px; }
+    details { padding:20px 0; border-bottom:1px solid #e5e9f2; }
+    summary { font-weight:700; cursor:pointer; }
+    details p { color:var(--muted); margin-top:12px; font-size:14px; }
+    .contact {
+      padding:85px 8%;
+      background:#142142;
+      color:white;
+      text-align:center;
+    }
+    .contact p { color:#b8c3db; max-width:600px; margin:12px auto 25px; }
+    footer {
+      padding:25px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+    }
+    footer p,footer a { color:var(--muted); font-size:12px; }
+    @media(max-width:800px) {
+      .header { padding:12px 5%; flex-wrap:wrap; }
+      .nav { width:100%; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+      .nav a { font-size:12px; }
+      .hero { padding:65px 6%; grid-template-columns:1fr; }
+      .section { padding:65px 6%; }
+      .grid { grid-template-columns:1fr; }
+      .two-col { grid-template-columns:1fr; gap:25px; }
+      footer { padding:25px 6%; flex-direction:column; text-align:center; }
+    }
+
+    @media(max-width:600px) {
+      .header {
+        padding:12px 5%;
+        gap:12px;
+      }
+      .logo { font-size:18px; }
+      .logo img { width:42px; height:42px; }
+
+      .nav {
+        width:100%;
+        flex-wrap:nowrap;
+        justify-content:flex-start;
+        gap:20px;
+        overflow-x:auto;
+        padding:5px 0 10px;
+        scrollbar-width:none;
+        -webkit-overflow-scrolling:touch;
+      }
+      .nav::-webkit-scrollbar { display:none; }
+      .nav a { white-space:nowrap; font-size:13px; }
+      .nav .nav-cta { display:none; }
+
+      .hero {
+        padding:55px 6%;
+        gap:35px;
+      }
+      h1 {
+        font-size:clamp(38px,10vw,48px);
+        letter-spacing:-1.8px;
+      }
+      .hero p { font-size:15px; }
+      .actions { gap:10px; }
+      .btn { padding:12px 15px; font-size:13px; }
+      .visual { min-height:280px; }
+      .section { padding:60px 6%; }
+      h2 { font-size:32px; }
+      .contact { padding:65px 6%; }
+    }
+
+  </style>
+</head>
+
+<body>
+<header class="header">
+  <a href="../" class="logo">
+    <img src="../assets/images/nova-business-logo.png" alt="Nova Business logo">
+    <span>Nova Business</span>
+  </a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="../">Home</a>
+    <a href="#services">Services</a>
+    <a href="#process">Our Process</a>
+    <a href="#faq">FAQs</a>
+    <a href="../#contact" class="nav-cta">Start a Project ↗</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="eyebrow">✦ WEBSITE DEVELOPMENT SERVICES</span>
+      <h1>Websites built to help your business <span>grow online.</span></h1>
+      <p>Build a stronger digital presence with modern, responsive and professionally designed websites. Nova Business helps turn your ideas into useful online experiences.</p>
+      <div class="actions">
+        <a class="btn primary" href="../#contact">Discuss Your Project ↗</a>
+        <a class="btn secondary" href="#services">Explore Services</a>
+      </div>
+    </div>
+    <div class="visual" aria-label="Illustration of a modern website displayed in a browser">
+      <div class="visual-top">✳ NOVA DIGITAL STUDIO</div>
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i></div>
+        <div class="browser-line blue"></div>
+        <div class="browser-line"></div>
+        <div class="browser-line short"></div>
+        <div class="browser-line"></div>
+      </div>
+      <div class="visual-bottom">YOUR IDEAS.<br>ONLINE.</div>
+    </div>
+  </section>
+
+  <section class="section light" id="services">
+    <div class="heading">
+      <span class="section-label">01 — WHAT WE BUILD</span>
+      <h2>Website solutions for different business needs.</h2>
+      <p>From a simple online introduction to a multi-page business website, choose a solution that matches your goals.</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-icon">⌘</div>
+        <h3>Business Websites</h3>
+        <p>Professional websites that introduce your business, explain your services and help visitors get in touch.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">▣</div>
+        <h3>Landing Pages</h3>
+        <p>Focused pages for products, services, campaigns and business promotions with clear calls to action.</p>
+      </article>
+      <article class="card">
+        <div class="card-icon">✦</div>
+        <h3>Custom Websites</h3>
+        <p>Tailored website layouts and features planned around your brand, content and project requirements.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="two-col">
+      <div>
+        <span class="section-label">02 — WHY YOUR WEBSITE MATTERS</span>
+        <h2>Make a professional first impression.</h2>
+        <p class="intro">Your website can help customers understand what you offer, discover your brand and contact your business. We focus on clarity, usability and responsive design.</p>
+      </div>
+      <div>
+        <ul class="check-list">
+          <li>Responsive layouts for mobile, tablet and desktop</li>
+          <li>Clean and user-friendly navigation</li>
+          <li>Brand-focused visual design</li>
+          <li>Search-engine-friendly page structure</li>
+          <li>Clear contact and enquiry options</li>
+          <li>Performance-conscious implementation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="process">
+    <div class="heading">
+      <span class="section-label">03 — HOW WE WORK</span>
+      <h2>A clear process from idea to launch.</h2>
+      <p>We organise each project into practical stages so the requirements and next steps stay clear.</p>
+    </div>
+    <div class="grid">
+      <article class="step">
+        <strong>STEP 01</strong>
+        <h3>Understand</h3>
+        <p>We discuss your business, goals, audience and website requirements.</p>
+      </article>
+      <article class="step">
+        <strong>STEP 02</strong>
+        <h3>Design & Build</h3>
+        <p>We create the page structure, visual design and agreed website features.</p>
+      </article>
+      <article class="step">
+        <strong>STEP 03</strong>
+        <h3>Review & Launch</h3>
+        <p>We review the website, make agreed refinements and prepare it for launch.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="heading">
+      <span class="section-label">04 — COMMON QUESTIONS</span>
+      <h2>Website development FAQs.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What types of websites can Nova Business build?</summary>
+        <p>We work on business websites, landing pages and custom website projects. The exact scope depends on your requirements.</p>
+      </details>
+      <details>
+        <summary>Will my website work on mobile devices?</summary>
+        <p>Responsive layouts are part of our website development approach, helping pages adapt to mobile, tablet and desktop screens.</p>
+      </details>
+      <details>
+        <summary>Can I request a custom website design?</summary>
+        <p>Yes. You can share your brand, preferred style, content and required features so the project can be planned around your needs.</p>
+      </details>
+      <details>
+        <summary>How do I get started?</summary>
+        <p>Contact Nova Business with a short description of your project. We can discuss the requirements and suitable next steps.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="contact">
+    <span class="section-label">05 — START YOUR PROJECT</span>
+    <h2>Ready to build your online presence?</h2>
+    <p>Tell us what you have in mind. Let's discuss a website that supports your business goals.</p>
+    <a class="btn primary" href="../#contact">Contact Nova Business ↗</a>
+  </section>
+</main>
+
+<footer>
+  <a href="../" class="logo">
+    <img src="../assets/images/nova-business-logo.png" alt="" width="36" height="36">
+    <span>Nova Business</span>
+  </a>
+  <p>© 2026 Nova Business. All rights reserved.</p>
+  <a href="../">Back to Home ↑</a>
+</footer>
+</body>
+</html>
