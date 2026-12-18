@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Solutions & Intelligent Systems | Nova Business</title>
+<meta name="description" content="Explore AI agents, bug analysis, report generation, automation, coding assistants and custom AI solutions by Nova Business.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#080e1c">
+<link rel="canonical" href="https://nova-business-ai.pages.dev/ai-solutions/">
+<link rel="icon" href="../assets/images/nova-business-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="AI Solutions | Nova Business">
+<meta property="og:description" content="AI agents, automation, intelligent tools and custom AI development.">
+<meta property="og:url" content="https://nova-business-ai.pages.dev/ai-solutions/">
+
+<style>
+:root{--blue:#6485ff;--dark:#eaf0ff;--muted:#9baac7;--light:#111a30;--bg:#080e1c;--panel:#111b31;--line:#243451}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);line-height:1.6;background:var(--bg)}
+a{text-decoration:none;color:inherit}
+.header{min-height:78px;padding:12px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #edf0f6;position:sticky;top:0;background:#0c1426;border-bottom:1px solid var(--line);z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}
+.logo img{width:48px;height:48px;object-fit:contain}
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{font-size:14px;font-weight:600;color:#b7c4df}
+.nav a:hover{color:var(--blue)}
+.nav .nav-cta{background:var(--dark);color:white;padding:11px 17px;border-radius:8px}
+.hero{padding:100px 8%;display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center;min-height:570px}
+.eyebrow,.section-label{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(42px,6vw,66px);line-height:1.1;letter-spacing:-2.8px;margin:22px 0}
+h1 span,.highlight{color:var(--blue)}
+.hero p{color:var(--muted);max-width:520px;font-size:16px}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.btn{display:inline-block;padding:14px 22px;border-radius:8px;font-size:14px;font-weight:700}
+.primary{background:var(--blue);color:white}
+.secondary{background:#f0f3fb;color:var(--dark)}
+.hero-visual{min-height:330px;padding:28px;border-radius:22px;background:linear-gradient(145deg,#17264a,#315cf5);color:white;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 65px #315cf52b}
+.visual-title{font-size:29px;font-weight:800;line-height:1.2}
+.visual-panel{background:white;color:var(--dark);padding:16px;border-radius:12px}
+.visual-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #edf0f6;font-size:13px}
+.visual-row:last-child{border:0}
+.visual-row b{color:var(--blue)}
+.stats{padding:25px 8%;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--light)}
+.stat{text-align:center;padding:10px}
+.stat strong{display:block;color:var(--blue);font-size:22px}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.section{padding:85px 8%}
+.light{background:var(--light)}
+.heading{max-width:650px;margin-bottom:35px}
+h2{font-size:clamp(30px,4vw,43px);line-height:1.2;letter-spacing:-1.5px;margin:12px 0}
+.heading p,.intro{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:27px;background:white;border:1px solid #e9edf5;border-radius:14px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#cbd6ff;box-shadow:0 12px 30px #10182c0d}
+.card-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:#edf1ff;color:var(--blue);font-size:22px;margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.tag{background:#f0f3fb;padding:5px 9px;border-radius:5px;font-size:11px;font-weight:700;color:#42516d}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.tool-list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:18px}
+.tool{padding:12px;background:white;border:1px solid #e9edf5;border-radius:9px;font-size:13px;font-weight:700}
+.tool span{color:var(--blue);margin-right:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{padding:20px;background:white;border:1px solid #e9edf5;border-radius:12px}
+.step strong{color:var(--blue);font-size:12px}
+.step h3{margin:8px 0}
+.step p{font-size:13px;color:var(--muted)}
+.notice{padding:18px;background:#f5f7ff;border:1px solid #dce4ff;border-radius:10px;color:#465572;font-size:13px;margin-top:25px}
+.faq{max-width:850px}
+details{padding:18px 0;border-bottom:1px solid #e5e9f2}
+summary{font-weight:800;cursor:pointer}
+details p{color:var(--muted);margin-top:10px;font-size:14px}
+.contact{padding:80px 8%;background:#142142;color:white;text-align:center}
+.contact p{color:#b8c3db;max-width:600px;margin:12px auto 25px}
+footer{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+footer p,footer a{color:var(--muted);font-size:12px}
+@media(max-width:800px){
+.header{padding:12px 5%;flex-wrap:wrap}
+.nav{width:100%;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero{padding:60px 6%;grid-template-columns:1fr}
+.section{padding:60px 6%}
+.grid{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.logo{font-size:18px}
+.logo img{width:42px;height:42px}
+.nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding:5px 0 10px}
+.nav a{white-space:nowrap;font-size:13px}
+.nav .nav-cta{display:none}
+.hero{padding:55px 6%;gap:35px}
+h1{font-size:clamp(38px,10vw,48px);letter-spacing:-1.8px}
+.section{padding:60px 6%}
+.grid,.tool-list,.two-col,.steps{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr);padding:20px 5%}
+.hero-visual{min-height:280px}
+.contact{padding:65px 6%}
+footer{padding:25px 6%;flex-direction:column;text-align:center}
+}
+</style>
+
+<style>
+.live-demo{position:relative;margin:30px 0;padding:24px;background:linear-gradient(135deg,#101d38,#111329);border:1px solid #293c65;border-radius:18px;color:#eaf0ff;overflow:hidden;box-shadow:0 20px 60px #02061766}
+.demo-top,.demo-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:1px}
+.demo-top{padding-bottom:18px;border-bottom:1px solid #293c65;color:#9eb5ff;font-weight:700}
+.demo-status{color:#65f0b0}
+.demo-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:20px}
+.demo-code,.demo-findings{position:relative;background:#080f20;border:1px solid #263859;border-radius:12px;padding:18px;overflow:hidden}
+.demo-label{font-size:11px;color:#8da8e8;letter-spacing:1.5px;font-weight:700;margin-bottom:18px}
+.demo-code pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b9d0ff;font:13px/2 monospace}
+.scan-line{position:absolute;left:0;right:0;top:48px;height:2px;background:#61a5ff;box-shadow:0 0 18px 4px #397dff;animation:novascan 3s ease-in-out infinite alternate}
+@keyframes novascan{from{top:55px}to{top:78%}}
+.scan-info{font-size:11px;color:#70e8bb;margin-top:18px}
+.finding{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #243451}
+.finding>span{color:#ffbd69;font-size:19px}
+.finding b,.finding small{display:block}
+.finding b{font-size:12px}
+.finding small{font-size:10px;color:#8fa2c6;margin-top:4px}
+.finding em{margin-left:auto;color:#ffbd69;font-size:9px;font-style:normal}
+.demo-bottom{margin-top:20px;padding-top:16px;border-top:1px solid #293c65;color:#9eb5ff}
+.demo-bottom b{color:#65f0b0}
+.demo-disclaimer{font-size:10px;color:#8192b3;margin-top:18px}
+@media(max-width:650px){.demo-grid{grid-template-columns:1fr}.live-demo{padding:16px}.demo-bottom{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.scan-line{animation:none;top:55%}}
+</style>
+
+
+<style>
+.automation-flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}
+.flow-node{flex:1;min-width:145px;text-align:center;padding:20px 12px;border:1px solid #354c78;border-radius:12px;background:#0b1428}
+.flow-node span{display:block;font-size:25px;color:#79a7ff;margin-bottom:8px}
+.flow-node b,.flow-node small{display:block}
+.flow-node b{font-size:11px;color:#dce7ff}
+.flow-node small{font-size:10px;color:#91a5c9;margin-top:7px}
+.flow-arrow{color:#69e8b4;font-size:22px}
+</style>
+
+
+<style>
+.live-demo{animation:demoGlow 5s ease-in-out infinite alternate}
+@keyframes demoGlow{from{box-shadow:0 15px 40px #02061744}to{box-shadow:0 15px 45px #315cf533}}
+.finding{animation:agentPulse 2.8s ease-in-out infinite alternate}
+.finding:nth-child(2){animation-delay:.3s}
+.finding:nth-child(3){animation-delay:.6s}
+.finding:nth-child(4){animation-delay:.9s}
+@keyframes agentPulse{from{background:transparent}to{background:#263d642b}}
+.demo-status{animation:statusPulse 1.8s ease-in-out infinite alternate}
+@keyframes statusPulse{from{opacity:.55}to{opacity:1;text-shadow:0 0 12px #65f0b0}}
+.reveal-ready .section .heading,.reveal-ready .section .grid,.reveal-ready .section .live-demo,.reveal-ready .section .steps{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal-ready .section.visible .heading,.reveal-ready .section.visible .grid,.reveal-ready .section.visible .live-demo,.reveal-ready .section.visible .steps{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.live-demo,.finding,.demo-status{animation:none}.reveal-ready .section .heading,.reveal-ready .section .grid,.reveal-ready .section .live-demo,.reveal-ready .section .steps{opacity:1;transform:none;transition:none}}
+</style>
+
+
+<style>
+.section,.section.light{background:#080e1c!important;color:#eaf0ff}
+.section .heading h2,.section h3{color:#edf2ff}
+.section .heading p,.section p{color:#9baac7}
+.card,.tool,.step,.faq details{background:#111b31!important;color:#eaf0ff!important;border:1px solid #263653!important}
+.card p,.tool p,.step p,.faq details p{color:#9baac7!important}
+.card-icon{background:#1b2b4a!important}
+.tag{background:#1b2b4a!important;color:#a9c1ff!important}
+.notice{background:#111b31!important;color:#aab9d4!important;border:1px solid #293c65}
+.faq summary{color:#eaf0ff}
+.two-col h3{color:#eaf0ff}
+footer{background:#080e1c!important;color:#aab9d4;border-top:1px solid #263653}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr!important}
+ .two-col{grid-template-columns:1fr!important}
+ .steps{grid-template-columns:1fr 1fr!important}
+ .demo-code,.demo-findings{min-width:0}
+}
+</style>
+
+
+<style>
+/* Hero dashboard contrast */
+.hero-visual{
+ background:linear-gradient(145deg,#17264a,#253e85 55%,#315cf5);
+ border:1px solid #4566b5;
+}
+.visual-panel{
+ background:#0b1428!important;
+ color:#eaf0ff!important;
+ border:1px solid #405783;
+ box-shadow:0 12px 30px #02061755;
+}
+.visual-row{
+ color:#c6d4f1!important;
+ border-bottom:1px solid #263653!important;
+}
+.visual-row b{color:#7fa0ff!important}
+
+/* Button contrast */
+.nav .nav-cta{
+ background:#6485ff!important;
+ color:#fff!important;
+}
+.secondary{
+ background:#1c2b49!important;
+ color:#eaf0ff!important;
+ border:1px solid #405783;
+}
+.btn.primary{color:#fff!important}
+.btn{transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #315cf544}
+
+/* Header polish */
+.header{border-bottom:1px solid #263653!important}
+.nav a:hover{color:#8daaff!important}
+</style>
+\n</head>
+<body>
+
+<header class="header">
+<a href="../" class="logo">
+<img src="../assets/images/nova-business-logo.png" alt="Nova Business">
+<span>Nova Business</span>
+</a>
+<nav class="nav">
+<a href="../">Home</a>
+<a href="#capabilities">Capabilities</a>
+<a href="#agents">AI Agents</a>
+<a href="#automation">Automation</a>
+<a href="#faq">FAQs</a>
+<a href="../#contact" class="nav-cta">Start a Project ↗</a>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">NOVA BUSINESS · AI TECHNOLOGY</div>
+<h1>Build smarter with <span>Artificial Intelligence.</span></h1>
+<p>Explore AI agents, bug analysis, debugging, report generation, solution generation, code intelligence, automation, research and custom intelligent systems.</p>
+<div class="actions">
+<a class="btn primary" href="#capabilities">Explore Capabilities ↗</a>
+<a class="btn secondary" href="../#contact">Discuss Your Idea</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="eyebrow" style="color:#cbd7ff">NOVA · INTELLIGENT SYSTEMS</div>
+<div class="visual-title">One ecosystem.<br>Many possibilities.</div>
+<div class="visual-panel">
+<div class="visual-row">AI Bug Analysis <b>01</b></div>
+<div class="visual-row">Intelligent Agents <b>02</b></div>
+<div class="visual-row">Automated Reports <b>03</b></div>
+<div class="visual-row">Smart Automation <b>04</b></div>
+<div class="visual-row">Custom AI Systems <b>05</b></div>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat"><strong>12+</strong><span>AI Capability Areas</span></div>
+<div class="stat"><strong>70+</strong><span>Technology Concepts</span></div>
+<div class="stat"><strong>Custom</strong><span>AI Development</span></div>
+<div class="stat"><strong>End-to-End</strong><span>Project Approach</span></div>
+</section>
+
+<section class="section" id="capabilities">
+<div class="heading">
+<div class="section-label">THE AI ECOSYSTEM</div>
+<h2>Explore our AI capabilities.</h2>
+<p>From solving technical problems to building intelligent business systems.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">🐞</div><h3>AI Bug Analyzer</h3><p>Analyze code issues, errors and possible debugging solutions.</p><div class="tags"><span class="tag">Bug Detection</span><span class="tag">Debugging</span></div></article>
+<article class="card"><div class="card-icon">📊</div><h3>AI Report Maker</h3><p>Turn findings and data into structured reports.</p><div class="tags"><span class="tag">PDF Reports</span><span class="tag">Audits</span></div></article>
+<article class="card"><div class="card-icon">💡</div><h3>AI Solution Generator</h3><p>Explore solutions, technical approaches and recommendations.</p><div class="tags"><span class="tag">Problem Solving</span><span class="tag">Planning</span></div></article>
+<article class="card"><div class="card-icon">🌐</div><h3>Website & App Analyzer</h3><p>Review website structure, performance and usability.</p><div class="tags"><span class="tag">SEO</span><span class="tag">UX Review</span></div></article>
+<article class="card"><div class="card-icon">🤖</div><h3>AI Agents</h3><p>Design task-focused agents and coordinated systems.</p><div class="tags"><span class="tag">Research</span><span class="tag">Multi-Agent</span></div></article>
+<article class="card"><div class="card-icon">⚙️</div><h3>AI Automation</h3><p>Connect repetitive processes and business workflows.</p><div class="tags"><span class="tag">Workflows</span><span class="tag">API</span></div></article>
+</div>
+</section>
+
+<section class="section light" id="bug-analyzer">
+<div class="heading">
+<div class="section-label">01 · SOFTWARE INTELLIGENCE</div>
+<h2>AI Bug Analyzer & Debugging Studio.</h2>
+<p>Understand software issues and support developers with structured analysis.</p>
+</div>
+<div class="live-demo bug-command">
+<div class="demo-top"><span>● NOVA BUG INTELLIGENCE</span><span class="demo-status">LIVE DEMO</span></div>
+<div class="demo-grid">
+<div class="demo-code"><div class="demo-label">SOURCE CODE SCANNER</div>
+<pre><code>function processUser(user) {
+  const name = user.profile.name;
+  const result = data.map(item => item.value);
+  return result;
+}</code></pre>
+<div class="scan-line"></div>
+<div class="scan-info">Scanning code patterns...</div>
+</div>
+<div class="demo-findings">
+<div class="demo-label">DETECTION ENGINE</div>
+<div class="finding"><span>!</span><div><b>Potential null access</b><small>user.profile validation required</small></div><em>HIGH</em></div>
+<div class="finding"><span>!</span><div><b>Undefined reference</b><small>data variable needs verification</small></div><em>MEDIUM</em></div>
+<div class="finding"><span>✓</span><div><b>Code structure reviewed</b><small>Initial pattern scan complete</small></div><em>OK</em></div>
+</div>
+</div>
+<div class="demo-bottom"><span>ROOT CAUSE ANALYSIS</span><b>2 sample findings identified</b><span>FIX SUGGESTIONS GENERATED</span></div>
+<p class="demo-disclaimer">Illustrative simulated demo · Not a live code scan or actual AI analysis.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">🐛</div><h3>Bug Detection</h3><p>Identify potential code defects and suspicious patterns.</p></article>
+<article class="card"><div class="card-icon">🔍</div><h3>Error Analyzer</h3><p>Interpret error messages, stack traces and logs.</p></article>
+<article class="card"><div class="card-icon">🧩</div><h3>Code Issue Explainer</h3><p>Explain technical problems in understandable language.</p></article>
+<article class="card"><div class="card-icon">🛠️</div><h3>Fix Suggestions</h3><p>Generate possible fixes for developer review.</p></article>
+<article class="card"><div class="card-icon">📋</div><h3>Code Quality Analyzer</h3><p>Review readability, complexity and maintainability.</p></article>
+<article class="card"><div class="card-icon">🧪</div><h3>Test Case Generator</h3><p>Suggest test scenarios and edge cases.</p></article>
+<article class="card"><div class="card-icon">📜</div><h3>Log Analyzer</h3><p>Summarize logs and highlight unusual events.</p></article>
+<article class="card"><div class="card-icon">🔗</div><h3>Dependency Review</h3><p>Review packages and identify outdated dependencies.</p></article>
+<article class="card"><div class="card-icon">🧠</div><h3>Root Cause Assistant</h3><p>Organize evidence and suggest possible causes.</p></article>
+</div>
+</section>
+
+<section class="section" id="report-maker">
+<div class="heading">
+<div class="section-label">02 · DOCUMENT INTELLIGENCE</div>
+<h2>AI Report Maker & Document Studio.</h2>
+<p>Transform information into organized reports and documentation.</p>
+</div>
+<div class="live-demo">
+<div class="demo-top"><span>▤ NOVA REPORT INTELLIGENCE</span><span class="demo-status">BUILDING DEMO</span></div>
+<div class="demo-grid">
+<div class="demo-code"><div class="demo-label">REPORT ASSEMBLER</div>
+<h3>Technical Analysis Report</h3>
+<p>Collecting sample findings and organizing report sections...</p>
+<div class="scan-info">Executive summary · Findings · Recommendations · Conclusion</div></div>
+<div class="demo-findings"><div class="demo-label">REPORT PREVIEW</div>
+<div class="finding"><span>✓</span><div><b>Executive summary</b><small>Overview prepared</small></div></div>
+<div class="finding"><span>✓</span><div><b>Technical findings</b><small>Observations organized</small></div></div>
+<div class="finding"><span>✓</span><div><b>Recommendations</b><small>Next steps assembled</small></div></div>
+</div></div><p class="demo-disclaimer">Illustrative simulated report · Sample content, not a generated client report.</p></div>
+<div class="grid">
+<article class="card"><div class="card-icon">📑</div><h3>Report Generator</h3><p>Create reports from supplied data and findings.</p></article>
+<article class="card"><div class="card-icon">🐞</div><h3>Bug Reports</h3><p>Document issues, evidence and suggested next steps.</p></article>
+<article class="card"><div class="card-icon">🌐</div><h3>Website Audit Reports</h3><p>Summarize website and SEO observations.</p></article>
+<article class="card"><div class="card-icon">📈</div><h3>Business Reports</h3><p>Organize business metrics and findings.</p></article>
+<article class="card"><div class="card-icon">📊</div><h3>Data Analysis Reports</h3><p>Explain datasets, trends and patterns.</p></article>
+<article class="card"><div class="card-icon">📄</div><h3>PDF Report Builder</h3><p>Prepare structured PDF document content.</p></article>
+<article class="card"><div class="card-icon">📝</div><h3>Technical Documentation</h3><p>Draft technical guides and specifications.</p></article>
+<article class="card"><div class="card-icon">📚</div><h3>Document Summarizer</h3><p>Extract key information from documents.</p></article>
+<article class="card"><div class="card-icon">📌</div><h3>Custom Report Builder</h3><p>Organize reports around custom requirements.</p></article>
+</div>
+</section>
+
+<section class="section light" id="solution-generator">
+<div class="heading">
+<div class="section-label">03 · PROBLEM SOLVING</div>
+<h2>AI Solution Generator.</h2>
+<p>Turn challenges into structured options and practical recommendations.</p>
+</div>
+<div class="live-demo">
+<div class="demo-top"><span>✦ NOVA SOLUTION ENGINE</span><span class="demo-status">PROCESSING DEMO</span></div>
+<div class="demo-grid">
+<div class="demo-code"><div class="demo-label">PROBLEM ANALYSIS</div>
+<h3>Complex workflow detected</h3>
+<p>Breaking requirements into actionable technical steps...</p>
+<div class="scan-info">Analyzing architecture · Mapping dependencies · Evaluating options</div></div>
+<div class="demo-findings"><div class="demo-label">GENERATED SOLUTION</div>
+<div class="finding"><span>✓</span><div><b>Architecture plan</b><small>Structured system design</small></div></div>
+<div class="finding"><span>✓</span><div><b>Implementation roadmap</b><small>Prioritized development steps</small></div></div>
+<div class="finding"><span>✓</span><div><b>Validation strategy</b><small>Testing and review plan</small></div></div>
+</div></div><p class="demo-disclaimer">Illustrative simulated workflow · No live AI request is running.</p></div>
+<div class="grid">
+<article class="card"><div class="card-icon">💡</div><h3>Problem-to-Solution AI</h3><p>Break down problems and explore approaches.</p></article>
+<article class="card"><div class="card-icon">💻</div><h3>Code Solution Generator</h3><p>Draft code approaches from requirements.</p></article>
+<article class="card"><div class="card-icon">🚀</div><h3>Website Improvement Advisor</h3><p>Suggest content and usability improvements.</p></article>
+<article class="card"><div class="card-icon">⚙️</div><h3>Workflow Solution Designer</h3><p>Map processes and automation opportunities.</p></article>
+<article class="card"><div class="card-icon">🗺️</div><h3>Project Planning Assistant</h3><p>Organize goals, milestones and steps.</p></article>
+<article class="card"><div class="card-icon">📖</div><h3>Documentation Generator</h3><p>Prepare technical documentation drafts.</p></article>
+<article class="card"><div class="card-icon">🏢</div><h3>Business Idea Assistant</h3><p>Explore business concepts and execution plans.</p></article>
+<article class="card"><div class="card-icon">🔧</div><h3>Technical Advisor</h3><p>Compare technology options and approaches.</p></article>
+<article class="card"><div class="card-icon">🎯</div><h3>Strategy Assistant</h3><p>Structure recommendations around objectives.</p></article>
+</div>
+</section>
+
+<section class="section" id="website-analyzer">
+<div class="heading">
+<div class="section-label">04 · WEB INTELLIGENCE</div>
+<h2>Website & Application Analyzer.</h2>
+<p>Review websites and applications through structured analysis.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">🏗️</div><h3>Structure Analysis</h3><p>Review page organization and navigation.</p></article>
+<article class="card"><div class="card-icon">⚡</div><h3>Performance Analysis</h3><p>Review loading metrics and performance.</p></article>
+<article class="card"><div class="card-icon">🔎</div><h3>SEO Analysis</h3><p>Review metadata, headings and links.</p></article>
+<article class="card"><div class="card-icon">🎨</div><h3>UI/UX Analysis</h3><p>Evaluate usability and interface clarity.</p></article>
+<article class="card"><div class="card-icon">♿</div><h3>Accessibility Review</h3><p>Identify accessibility improvements.</p></article>
+<article class="card"><div class="card-icon">📱</div><h3>Responsive Review</h3><p>Review layouts across screen sizes.</p></article>
+<article class="card"><div class="card-icon">🧭</div><h3>Navigation Analyzer</h3><p>Inspect navigation and user journeys.</p></article>
+<article class="card"><div class="card-icon">📲</div><h3>App Issue Analyzer</h3><p>Organize app errors and technical observations.</p></article>
+<article class="card"><div class="card-icon">🔐</div><h3>Security Configuration Review</h3><p>Review supplied configurations for common concerns.</p></article>
+</div>
+</section>
+
+<section class="section light" id="code-studio">
+<div class="heading">
+<div class="section-label">05 · DEVELOPMENT INTELLIGENCE</div>
+<h2>AI Code Studio.</h2>
+<p>AI-assisted development capabilities for modern software projects.</p>
+</div>
+<div class="live-demo">
+<div class="demo-top"><span>⌘ NOVA AI CODE STUDIO</span><span class="demo-status">GENERATING · DEMO</span></div>
+<div class="demo-grid">
+<div class="demo-code"><div class="demo-label">CODE GENERATION ENGINE</div>
+<pre><code>const createWorkspace = (config) => {
+  const workspace = {
+    name: config.name,
+    modules: [],
+    status: "initialized"
+  };
+
+  return workspace;
+};
+
+// Building reusable components...
+// Preparing validation...
+// Reviewing generated structure...</code></pre>
+<div class="scan-info">Code generation pipeline · Sample output</div>
+</div>
+<div class="demo-findings"><div class="demo-label">DEVELOPMENT PIPELINE</div>
+<div class="finding"><span>✓</span><div><b>Requirement analysis</b><small>Specification interpreted</small></div></div>
+<div class="finding"><span>✓</span><div><b>Code generation</b><small>Sample structure prepared</small></div></div>
+<div class="finding"><span>◉</span><div><b>Quality review</b><small>Validation stage illustrated</small></div></div>
+</div></div>
+<p class="demo-disclaimer">Illustrative simulated code studio · This is sample code, not live AI-generated output.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">💻</div><h3>Code Generator</h3><p>Generate code drafts from development requirements.</p></article>
+<article class="card"><div class="card-icon">🔄</div><h3>Code Converter</h3><p>Convert code between supported programming languages.</p></article>
+<article class="card"><div class="card-icon">📖</div><h3>Code Explainer</h3><p>Explain functions, logic and code structure.</p></article>
+<article class="card"><div class="card-icon">🧹</div><h3>Code Refactoring</h3><p>Suggest cleaner and more maintainable code.</p></article>
+<article class="card"><div class="card-icon">🧪</div><h3>Test Generator</h3><p>Draft unit tests and testing scenarios.</p></article>
+<article class="card"><div class="card-icon">🗂️</div><h3>Project Scaffolding</h3><p>Plan folders, files and starter project structures.</p></article>
+<article class="card"><div class="card-icon">🔌</div><h3>API Development Assistant</h3><p>Assist with API structures and integration planning.</p></article>
+<article class="card"><div class="card-icon">🗃️</div><h3>Database Assistant</h3><p>Draft schemas, queries and data models.</p></article>
+<article class="card"><div class="card-icon">🚀</div><h3>Deployment Assistant</h3><p>Prepare deployment guidance and configuration drafts.</p></article>
+</div>
+</section>
+
+<section class="section" id="agents">
+<div class="heading">
+<div class="section-label">06 · AUTONOMOUS INTELLIGENCE</div>
+<h2>AI Agents & Multi-Agent Systems.</h2>
+<p>Design intelligent agents that can coordinate tasks, use approved tools and support complex workflows.</p>
+</div>
+<div class="live-demo">
+<div class="demo-top"><span>◈ NOVA MULTI-AGENT COMMAND</span><span class="demo-status">AGENTS ACTIVE · DEMO</span></div>
+<div class="demo-grid">
+<div class="demo-code"><div class="demo-label">AGENT ORCHESTRATOR</div>
+<div class="finding"><span>◉</span><div><b>Research Agent</b><small>Gathering project context</small></div><em>ACTIVE</em></div>
+<div class="finding"><span>◉</span><div><b>Developer Agent</b><small>Planning implementation</small></div><em>ACTIVE</em></div>
+<div class="finding"><span>◉</span><div><b>QA Agent</b><small>Preparing validation checks</small></div><em>ACTIVE</em></div>
+<div class="finding"><span>◉</span><div><b>Report Agent</b><small>Organizing final summary</small></div><em>ACTIVE</em></div>
+</div>
+<div class="demo-findings"><div class="demo-label">SHARED TASK PIPELINE</div>
+<div class="finding"><span>✓</span><div><b>Task received</b><small>Project objective mapped</small></div></div>
+<div class="finding"><span>✓</span><div><b>Agents coordinated</b><small>Workstreams assigned</small></div></div>
+<div class="finding"><span>◉</span><div><b>Results synthesis</b><small>Preparing combined output</small></div></div>
+</div></div>
+<p class="demo-disclaimer">Illustrative simulated multi-agent workflow · No autonomous agents are connected or executing tasks.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">🤖</div><h3>Personal AI Assistant</h3><p>A configurable assistant for everyday digital tasks.</p></article>
+<article class="card"><div class="card-icon">🔬</div><h3>Research Agent</h3><p>Collect and organize information from approved sources.</p></article>
+<article class="card"><div class="card-icon">🧑‍💻</div><h3>Developer Agent</h3><p>Assist with code analysis and development workflows.</p></article>
+<article class="card"><div class="card-icon">🐞</div><h3>Bug Hunting Agent</h3><p>Support authorized software testing and issue discovery.</p></article>
+<article class="card"><div class="card-icon">📊</div><h3>Data Agent</h3><p>Process datasets and summarize useful findings.</p></article>
+<article class="card"><div class="card-icon">📈</div><h3>Business Agent</h3><p>Assist with planning, research and business operations.</p></article>
+<article class="card"><div class="card-icon">🧠</div><h3>Multi-Agent Collaboration</h3><p>Coordinate specialized agents on larger tasks.</p></article>
+<article class="card"><div class="card-icon">🛠️</div><h3>Tool-Using Agents</h3><p>Connect agents to approved APIs and software tools.</p></article>
+<article class="card"><div class="card-icon">🎯</div><h3>Custom Agent Builder</h3><p>Design agents around specific project requirements.</p></article>
+</div>
+</section>
+
+<section class="section light" id="automation">
+<div class="heading">
+<div class="section-label">07 · WORKFLOW INTELLIGENCE</div>
+<h2>AI Automation Studio.</h2>
+<p>Connect tools, reduce repetitive work and build smarter digital workflows.</p>
+</div>
+<div class="live-demo">
+<div class="demo-top"><span>⚙ NOVA AUTOMATION STUDIO</span><span class="demo-status">WORKFLOW ACTIVE · DEMO</span></div>
+<div class="automation-flow">
+<div class="flow-node"><span>◉</span><b>TRIGGER</b><small>New request received</small></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><span>✦</span><b>AI PROCESSING</b><small>Analyze and classify</small></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><span>◇</span><b>SMART ROUTING</b><small>Assign correct workflow</small></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><span>✓</span><b>AUTOMATED ACTION</b><small>Prepare result and notification</small></div>
+</div>
+<p class="demo-disclaimer">Illustrative simulated automation · No external services or live workflows are connected.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">🔁</div><h3>Workflow Automation</h3><p>Design connected multi-step workflows.</p></article>
+<article class="card"><div class="card-icon">📧</div><h3>Email Automation</h3><p>Organize email-based business processes.</p></article>
+<article class="card"><div class="card-icon">📁</div><h3>File Automation</h3><p>Plan document and file processing workflows.</p></article>
+<article class="card"><div class="card-icon">🔗</div><h3>API Automation</h3><p>Connect services through supported APIs.</p></article>
+<article class="card"><div class="card-icon">👥</div><h3>CRM Automation</h3><p>Support customer and lead management processes.</p></article>
+<article class="card"><div class="card-icon">🛒</div><h3>E-commerce Automation</h3><p>Automate selected store operations.</p></article>
+<article class="card"><div class="card-icon">📣</div><h3>Marketing Automation</h3><p>Organize campaign and content workflows.</p></article>
+<article class="card"><div class="card-icon">📅</div><h3>Task Scheduling</h3><p>Plan recurring tasks and notifications.</p></article>
+<article class="card"><div class="card-icon">🔔</div><h3>Smart Notifications</h3><p>Design event-based notification systems.</p></article>
+</div>
+</section>
+
+<section class="section" id="intelligence">
+<div class="heading">
+<div class="section-label">08 · KNOWLEDGE & RESEARCH</div>
+<h2>AI Intelligence & Research.</h2>
+<p>Tools and services for understanding information and discovering insights.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">🌍</div><h3>AI Research Assistant</h3><p>Organize research questions and findings.</p></article>
+<article class="card"><div class="card-icon">📚</div><h3>Knowledge Assistant</h3><p>Search and summarize connected knowledge sources.</p></article>
+<article class="card"><div class="card-icon">📊</div><h3>Data Intelligence</h3><p>Explore trends and patterns in supplied data.</p></article>
+<article class="card"><div class="card-icon">📰</div><h3>Content Intelligence</h3><p>Analyze and organize information and content.</p></article>
+<article class="card"><div class="card-icon">🧾</div><h3>Text & Document Analysis</h3><p>Extract key points from provided documents.</p></article>
+<article class="card"><div class="card-icon">🧠</div><h3>Knowledge Base Systems</h3><p>Design searchable AI-powered knowledge systems.</p></article>
+</div>
+</section>
+
+<section class="section light" id="creative">
+<div class="heading">
+<div class="section-label">09 · CREATIVE INTELLIGENCE</div>
+<h2>AI Creative Studio.</h2>
+<p>AI-assisted content, design and digital experience development.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">✍️</div><h3>AI Content Studio</h3><p>Draft website content, articles and descriptions.</p></article>
+<article class="card"><div class="card-icon">🎨</div><h3>Design Concept Assistant</h3><p>Explore visual directions and design concepts.</p></article>
+<article class="card"><div class="card-icon">🖼️</div><h3>Image Generation Workflows</h3><p>Plan AI-assisted image creation workflows.</p></article>
+<article class="card"><div class="card-icon">🎬</div><h3>Video Content Assistant</h3><p>Prepare scripts and video content outlines.</p></article>
+<article class="card"><div class="card-icon">📱</div><h3>Social Media Studio</h3><p>Prepare platform-specific content drafts.</p></article>
+<article class="card"><div class="card-icon">💬</div><h3>Brand Voice Assistant</h3><p>Maintain consistent brand communication.</p></article>
+</div>
+</section>
+
+<section class="section" id="api-hub">
+<div class="heading">
+<div class="section-label">10 · CONNECTED AI TECHNOLOGY</div>
+<h2>AI API & Model Hub.</h2>
+<p>Plan integrations with AI models, APIs and developer platforms.</p>
+</div>
+<div class="two-col">
+<div>
+<h3>Connect the AI ecosystem</h3>
+<p class="intro">Build solutions around suitable models and services, based on project needs, availability and budget.</p>
+<div class="tool-list">
+<div class="tool"><span>✦</span>LLM Integrations</div>
+<div class="tool"><span>✦</span>Image AI APIs</div>
+<div class="tool"><span>✦</span>Speech & Audio AI</div>
+<div class="tool"><span>✦</span>Embedding Models</div>
+<div class="tool"><span>✦</span>Vector Databases</div>
+<div class="tool"><span>✦</span>Open-Source Models</div>
+<div class="tool"><span>✦</span>API Orchestration</div>
+<div class="tool"><span>✦</span>Custom AI Pipelines</div>
+</div>
+</div>
+<div>
+<h3>Custom AI Assistants</h3>
+<p class="intro">Create purpose-built assistants for customer support, development, research, business operations and internal knowledge.</p>
+<div class="tool-list">
+<div class="tool"><span>✦</span>Customer Support AI</div>
+<div class="tool"><span>✦</span>Website Chatbots</div>
+<div class="tool"><span>✦</span>Developer Assistant</div>
+<div class="tool"><span>✦</span>Business Assistant</div>
+<div class="tool"><span>✦</span>Knowledge Chatbot</div>
+<div class="tool"><span>✦</span>Voice Assistant</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section light" id="custom-ai">
+<div class="heading">
+<div class="section-label">11 · MADE FOR YOUR REQUIREMENTS</div>
+<h2>Custom AI Development.</h2>
+<p>Have a unique idea? We can explore a solution designed around your goals.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="card-icon">🏗️</div><h3>Custom AI Platforms</h3><p>Plan complete AI-powered digital platforms.</p></article>
+<article class="card"><div class="card-icon">🧩</div><h3>AI SaaS Products</h3><p>Design subscription-based AI product concepts.</p></article>
+<article class="card"><div class="card-icon">🏢</div><h3>Business AI Systems</h3><p>Explore AI solutions for business operations.</p></article>
+</div>
+<div class="notice">These are AI service and development capabilities, not a claim that every listed tool is already live or publicly available. Features, integrations, timelines and feasibility are confirmed individually for each project.</div>
+</section>
+
+<section class="section" id="process">
+<div class="heading">
+<div class="section-label">HOW WE WORK</div>
+<h2>From idea to intelligent solution.</h2>
+<p>A structured approach to planning and developing AI projects.</p>
+</div>
+<div class="steps">
+<div class="step"><strong>STEP 01</strong><h3>Discover</h3><p>Understand your goals, needs and challenges.</p></div>
+<div class="step"><strong>STEP 02</strong><h3>Design</h3><p>Plan features, architecture and integrations.</p></div>
+<div class="step"><strong>STEP 03</strong><h3>Develop</h3><p>Build and test the agreed solution.</p></div>
+<div class="step"><strong>STEP 04</strong><h3>Deliver</h3><p>Review, deploy and plan future improvements.</p></div>
+</div>
+</section>
+
+<section class="section light" id="faq">
+<div class="heading">
+<div class="section-label">QUESTIONS & ANSWERS</div>
+<h2>Frequently asked questions.</h2>
+</div>
+<div class="faq">
+<details><summary>What type of AI solutions can Nova Business develop?</summary><p>We can explore AI assistants, agents, automation workflows, code analysis, report generation, API integrations and custom AI applications.</p></details>
+<details><summary>Can you build a custom AI agent?</summary><p>Yes. Agent scope, tools, integrations and capabilities are planned according to the project requirements.</p></details>
+<details><summary>Can AI help analyze bugs in my software?</summary><p>AI-assisted analysis can help review supplied code, logs and error messages and suggest possible fixes for developer verification.</p></details>
+<details><summary>Can you connect different AI models and APIs?</summary><p>Supported models and APIs can be evaluated and integrated according to access, compatibility and project budget.</p></details>
+<details><summary>Are all the tools on this page already available?</summary><p>No. This page describes service areas and possible project capabilities. A specific tool is developed or integrated after project requirements are agreed.</p></details>
+<details><summary>How can I start an AI project?</summary><p>Contact Nova Business with your idea, goals and requirements so the project can be evaluated.</p></details>
+</div>
+</section>
+
+<section class="contact">
+<div class="section-label" style="color:#aebfff">LET'S BUILD SOMETHING INTELLIGENT</div>
+<h2>Have an AI idea?</h2>
+<p>Let's explore how AI, intelligent agents and automation can help bring your next digital project to life.</p>
+<a class="btn primary" href="../#contact">Start Your AI Project ↗</a>
+</section>
+</main>
+
+<footer>
+<a class="logo" href="../"><img src="../assets/images/nova-business-logo.png" alt=""><span>Nova Business</span></a>
+<p>© 2026 Nova Business. All rights reserved.</p>
+<a href="../">Back to Home ↑</a>
+</footer>
+
+
+
+<script>
+document.documentElement.classList.add('reveal-ready');
+const demoSections=document.querySelectorAll('.section');
+if('IntersectionObserver' in window){
+ const demoObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add('visible');
+    demoObserver.unobserve(entry.target);
+   }
+  });
+ },{threshold:0.08});
+ demoSections.forEach(section=>demoObserver.observe(section));
+}else{
+ demoSections.forEach(section=>section.classList.add('visible'));
+}
+</script>
+
+</body>
+</html>
